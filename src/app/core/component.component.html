@@ -8,6 +8,12 @@
       <li><a routerLink="/services" routerLinkActive="active">Services</a></li>
       <li><a routerLink="/gallery" routerLinkActive="active">Gallery</a></li>
       <li><a routerLink="/register" routerLinkActive="active">Register</a></li>
+      <li class="auth-section">
+        <a *ngIf="!(isAuthenticated$ | async)" routerLink="/login" routerLinkActive="active" class="login-btn">
+          Login
+        </a>
+        <app-user-account *ngIf="isAuthenticated$ | async"></app-user-account>
+      </li>
     </ul>
   </div>
 </nav>

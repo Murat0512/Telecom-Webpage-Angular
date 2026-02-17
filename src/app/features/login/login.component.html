@@ -1,0 +1,80 @@
+<div class="login-container">
+  <div class="login-card">
+    <h1>Login</h1>
+    <p class="subtitle">Welcome Back to TelcoPrime</p>
+
+    <div class="error-message" *ngIf="error">
+      <span class="error-icon">⚠️</span>
+      {{ error }}
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          [(ngModel)]="email"
+          name="email"
+          placeholder="Enter your email"
+          required
+          [disabled]="loading"
+        />
+        <span class="error" *ngIf="submitted && !email">Email is required</span>
+      </div>
+
+      <div class="form-group password-group">
+        <label for="password">Password</label>
+        <div class="password-input-wrapper">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            id="password"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+            [disabled]="loading"
+            class="password-input"
+          />
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="togglePasswordVisibility()"
+            [disabled]="loading"
+            title="Toggle password visibility"
+          >
+            <span class="eye-icon" *ngIf="!showPassword">👁️</span>
+            <span class="eye-icon" *ngIf="showPassword">👁️‍🗨️</span>
+          </button>
+        </div>
+        <span class="error" *ngIf="submitted && !password"
+          >Password is required</span
+        >
+      </div>
+
+      <div class="form-group checkbox">
+        <input
+          type="checkbox"
+          id="rememberMe"
+          [(ngModel)]="rememberMe"
+          name="rememberMe"
+          [disabled]="loading"
+        />
+        <label for="rememberMe">Remember me</label>
+      </div>
+
+      <button type="submit" class="login-button" [disabled]="loading">
+        <span *ngIf="!loading">Sign In</span>
+        <span *ngIf="loading" class="loading-spinner">
+          <span class="spinner"></span> Signing In...
+        </span>
+      </button>
+    </form>
+
+    <div class="footer-links">
+      <a href="#forgot-password" class="link">Forgot Password?</a>
+      <span class="divider">|</span>
+      <a routerLink="/register" class="link">Create Account</a>
+    </div>
+  </div>
+</div>
