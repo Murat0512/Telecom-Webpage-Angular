@@ -1,0 +1,12 @@
+<div class="gallery-container">
+  <h1>Gallery</h1>
+  <p>Explore our facilities and innovations</p>
+  
+  <div class="gallery-grid">
+    <div *ngFor="let image of images" class="gallery-item">
+      <div class="image-placeholder">🖼️</div>
+      <h3>{{ image.title }}</h3>
+      <p>{{ image.desc }}</p>
+    </div>
+  </div>
+</div>

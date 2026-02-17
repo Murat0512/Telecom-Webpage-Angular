@@ -1,0 +1,60 @@
+.history-container h1 {
+  text-align: center;
+  color: #2c3e50;
+}
+
+.history-container > p {
+  text-align: center;
+  color: #7f8c8d;
+  margin-bottom: 2rem;
+}
+
+.timeline {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, #3498db, #2ecc71);
+}
+
+.timeline-item {
+  margin-bottom: 2rem;
+  position: relative;
+  margin-left: 80px;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -60px;
+  top: 5px;
+  width: 20px;
+  height: 20px;
+  background: #3498db;
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #3498db;
+}
+
+.timeline-content {
+  background: #f5f5f5;
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+.timeline-content h3 {
+  color: #2c3e50;
+  margin: 0 0 0.5rem;
+}
+
+.timeline-content p {
+  color: #555;
+  margin: 0;
+}

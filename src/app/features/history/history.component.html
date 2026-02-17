@@ -1,0 +1,14 @@
+<div class="history-container">
+  <h1>Our History</h1>
+  <p>A journey of innovation and growth</p>
+  
+  <div class="timeline">
+    <div *ngFor="let milestone of milestones" class="timeline-item">
+      <div class="timeline-marker"></div>
+      <div class="timeline-content">
+        <h3>{{ milestone.year }}</h3>
+        <p>{{ milestone.event }}</p>
+      </div>
+    </div>
+  </div>
+</div>

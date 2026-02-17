@@ -1,0 +1,17 @@
+<div class="projects-container">
+  <h1>Our Projects</h1>
+  <p>Showcasing our current and completed initiatives</p>
+  
+  <div class="projects-list">
+    <div *ngFor="let project of projects" class="project-card">
+      <div class="project-header">
+        <h3>{{ project.title }}</h3>
+        <span class="status" [ngClass]="{'completed': project.status === 'Completed', 'in-progress': project.status === 'In Progress', 'planning': project.status === 'Planning'}">{{ project.status }}</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="project.progress"></div>
+      </div>
+      <p class="progress-text">{{ project.progress }}% Complete</p>
+    </div>
+  </div>
+</div>
